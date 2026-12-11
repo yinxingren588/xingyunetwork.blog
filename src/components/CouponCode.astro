@@ -1,0 +1,81 @@
+---
+interface Props {
+  code: string;
+  offer: string;
+}
+
+const { code, offer } = Astro.props;
+---
+<coupon-code class="coupon-code">
+  <span class="coupon-offer">{offer}</span>
+  <span class="coupon-controls">
+    <code>{code}</code>
+    <button type="button" aria-label={`复制优惠码 ${code}`} hidden>复制</button>
+  </span>
+  <span class="sr-only" role="status"></span>
+</coupon-code>
+
+<script>
+  class CouponCode extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button')!;
+      const code = this.querySelector('code')!;
+      const status = this.querySelector('[role="status"]')!;
+      button.hidden = false;
+      button.onclick = async () => {
+        status.textContent = '';
+        try {
+          await navigator.clipboard.writeText(code.textContent ?? '');
+          button.textContent = '已复制';
+          status.textContent = `已复制优惠码 ${code.textContent}`;
+        } catch {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          status.textContent = '请手动复制优惠码';
+          button.textContent = '手动复制';
+        }
+      };
+    }
+  }
+
+  customElements.define('coupon-code', CouponCode);
+</script>
+
+<style>
+  .coupon-code {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 10px;
+    font-size: 13px;
+  }
+  .coupon-offer {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .coupon-controls {
+    display: inline-flex;
+    align-items: baseline;
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px dashed var(--glass-edge);
+    border-radius: 7px;
+  }
+  code {
+    padding: 3px 8px;
+    color: var(--ink);
+    font-weight: 700;
+    user-select: all;
+  }
+  button {
+    padding: 4px 8px;
+    color: var(--accent);
+    border-inline-start: 1px dashed var(--glass-edge);
+    cursor: pointer;
+  }
+  button:hover { background: var(--panel-hover); }
+  button:focus-visible { outline-offset: -2px; }
+</style>

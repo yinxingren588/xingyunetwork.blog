@@ -1,0 +1,68 @@
+---
+import { Orbit } from 'lucide-astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Navigator from '../components/Navigator.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  keyword?: string;
+  noindex?: boolean;
+  schema?: object[];
+}
+
+const { title, description, keyword, noindex = false, schema = [] } = Astro.props;
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site);
+const fullTitle = `${title} · 星域网络`;
+const currentPath = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, '').length) || '/';
+const isHome = currentPath === '/';
+const backdrop = '/images/space-panorama.webp';
+const image = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}${backdrop}`, site);
+---
+<!doctype html>
+<html lang="zh-Hans" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {keyword && <meta name="keywords" content={keyword} />}
+    {noindex ? <meta name="robots" content="noindex,follow" /> : <link rel="canonical" href={canonical.href} />}
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content={schema.some((item) => '@type' in item && item['@type'] === 'Article') ? 'article' : 'website'} />
+    <meta property="og:site_name" content="星域网络" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={image.href} />
+    <meta property="og:image:alt" content="蓝色星球与轨道空间站前的银发星域领航员" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{fullTitle}</title>
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('xingyu-theme');
+        if (theme === 'light') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    {schema.length > 0 && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '\\u003c')} />}
+  </head>
+  <body class:list={{ 'home-page': isHome }}>
+    <div class="site-backdrop" aria-hidden="true">
+      <img src={backdrop} alt="" fetchpriority={isHome ? 'high' : 'auto'} />
+    </div>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <SiteHeader current={currentPath} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand" href="/"><span class="brand-icon"><Orbit size={21} /></span><span><strong>星域网络</strong><small>XINGYU NETWORK</small></span></a>
+        <nav aria-label="页脚导航">
+          <a href="/methodology/">测评标准</a><a href="/about/">关于本站</a><a href="/affiliate-disclosure/">推广声明</a>
+        </nav>
+      </div>
+    </footer>
+    <Navigator />
+  </body>
+</html>

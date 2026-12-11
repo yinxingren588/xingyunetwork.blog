@@ -1,0 +1,108 @@
+---
+import { ArrowRight, ArrowUpRight } from 'lucide-astro';
+import BrandLogo from './BrandLogo.astro';
+import CouponCode from './CouponCode.astro';
+import { getActiveCoupons, getEntryPlans, type Brand } from '../data/brands';
+import { getInvisiblePlanRecommendations, invisiblePlanRecommendationsId } from '../data/invisible-plan-recommendations';
+
+interface Props {
+  brand: Brand;
+}
+
+const { brand } = Astro.props;
+const recommendations = brand.slug === 'invisible' ? getInvisiblePlanRecommendations(brand) : undefined;
+const featuredPlans = recommendations?.plans.filter(({ label }) => label) ?? [];
+const [firstActiveCoupon] = getActiveCoupons(brand.coupons);
+const coupon = recommendations?.coupon ?? firstActiveCoupon;
+const strengths = brand.guide?.strengths.slice(featuredPlans.length > 0 ? 1 : 0).slice(0, 3) ?? [];
+const { monthly, annual, oneTime } = getEntryPlans(brand.plans);
+const plans = (featuredPlans.length > 0 ? [annual, oneTime] : [monthly, annual, oneTime])
+  .filter((plan) => plan !== undefined);
+---
+<section class="featured-airport panel" id="featured-airport" aria-labelledby="featured-airport-title">
+  <div class="featured-airport-main">
+    <p class="eyebrow featured-airport-label">本站主推</p>
+    <div class="featured-airport-heading">
+      {brand.logo && <BrandLogo src={brand.logo} size={62} eager />}
+      <div>
+        <h2 id="featured-airport-title">{brand.name}机场</h2>
+        {strengths.length === 0 && monthly && <p>{monthly.line}</p>}
+      </div>
+    </div>
+    {strengths.length > 0 && <ul class="featured-strengths" aria-label="核心优势">
+      {strengths.map(({ title }) => <li>{title}</li>)}
+    </ul>}
+    {coupon && <div class="featured-coupon">
+      <CouponCode code={coupon.code} offer={coupon.offer} />
+      <a class="text-link" href={`/brands/${brand.slug}/#brand-coupons`}>优惠券适用条件</a>
+    </div>}
+    <div class="featured-airport-actions">
+      {brand.affiliateUrl && <a class="button button-primary" href={brand.affiliateUrl} rel="sponsored nofollow">立即注册 <ArrowUpRight size={17} /></a>}
+      <a class="button featured-airport-details" href={`/brands/${brand.slug}/`}>查看详情 <ArrowRight size={17} /></a>
+    </div>
+    {brand.affiliateUrl && <a class="featured-airport-disclosure" href="/affiliate-disclosure/">注册入口为推广链接</a>}
+  </div>
+  {(featuredPlans.length > 0 || plans.length > 0) && <div class="featured-airport-plans">
+    {featuredPlans.length > 0 && <>
+      <h3>月付套餐推荐</h3>
+      <ul class="featured-plan-pair">
+        {featuredPlans.map(({ plan, label, discountedPrice }) => <li>
+          <span class="featured-plan-badge">{label}</span>
+          <span class="featured-plan-name">{plan.name}</span>
+          <div class="featured-plan-price">
+            <strong>{discountedPrice ?? plan.price}</strong>
+            <span>{discountedPrice ? '券后参考价 / 月' : '原价 / 月'}</span>
+          </div>
+          <span class="featured-plan-traffic">{plan.traffic}</span>
+        </li>)}
+      </ul>
+      <a class="button featured-airport-details featured-plan-link" href={`/brands/${brand.slug}/#${invisiblePlanRecommendationsId}`}>
+        查看套餐推荐表 <ArrowRight size={16} />
+      </a>
+    </>}
+    {plans.length > 0 && <div class:list={{ 'featured-other-plans': featuredPlans.length > 0 }}>
+      <h3>{featuredPlans.length > 0 ? '其他套餐' : '套餐亮点'}</h3>
+      <ul class:list={{ 'featured-plan-pair': featuredPlans.length > 0 }}>
+        {plans.map((plan) => <li>
+          <span class="featured-plan-name">{plan.name}</span>
+          <div class="featured-plan-price"><strong>{plan.price}</strong><span>{plan.period}</span></div>
+          <span class="featured-plan-traffic">{plan.traffic}</span>
+        </li>)}
+      </ul>
+    </div>}
+  </div>}
+</section>
+<style>
+  .featured-airport-plans .featured-plan-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .featured-plan-badge {
+    justify-self: start;
+    margin-bottom: 2px;
+    padding: 1px 6px;
+    border: 1px solid var(--glass-edge);
+    border-radius: 6px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .featured-plan-link, .featured-other-plans { margin-top: 12px; }
+  .featured-other-plans .featured-plan-price strong { font-size: clamp(18px, 2vw, 24px); }
+  .featured-strengths {
+    display: grid;
+    gap: 4px;
+    margin-top: 12px;
+    color: var(--muted-strong);
+    font-size: 13px;
+  }
+  .featured-strengths li {
+    border-inline-start: 2px solid var(--accent);
+    padding-inline-start: 8px;
+  }
+  .featured-coupon {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 10px;
+    margin-top: 14px;
+    font-size: 13px;
+  }
+</style>

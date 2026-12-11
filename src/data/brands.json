@@ -1,0 +1,1297 @@
+[
+  {
+    "slug": "invisible",
+    "name": "隐形人",
+    "featured": true,
+    "affiliateUrl": "https://varnexa.invisibleaff.com/#/?code=JF4seZUy",
+    "verifiedOn": "2026-12-10",
+    "planReference": {
+      "url": "https://jcvpn.blog/brand-yinxingren",
+      "kind": "public",
+      "date": "2026-10-28"
+    },
+    "plans": [
+      {
+        "name": "星耀风暴",
+        "price": "¥109",
+        "period": "年付",
+        "traffic": "80 GB / 月",
+        "line": "IEPL（套餐标称）"
+      },
+      {
+        "name": "白银纪元",
+        "price": "¥24",
+        "period": "月付",
+        "traffic": "144 GB / 月",
+        "line": "IEPL（套餐标称）"
+      },
+      {
+        "name": "黄金序列",
+        "price": "¥48",
+        "period": "月付",
+        "traffic": "360 GB / 月",
+        "line": "BGP 三网优化＋IEPL 出口（标称）"
+      },
+      {
+        "name": "铂金至臻",
+        "price": "¥105",
+        "period": "月付",
+        "traffic": "750 GB / 月",
+        "line": "多线路调度＋IEPL 出口（标称）"
+      },
+      {
+        "name": "钻石穹顶",
+        "price": "¥185",
+        "period": "月付",
+        "traffic": "1600 GB / 月",
+        "line": "BGP 智能路由＋IEPL 出口（标称）"
+      },
+      {
+        "name": "王者定制版",
+        "price": "¥680",
+        "period": "月付",
+        "traffic": "500 GB / 月",
+        "line": "独立带宽（定制说明）"
+      },
+      {
+        "name": "一次性小流量",
+        "price": "¥229",
+        "period": "一次性",
+        "traffic": "160 GB 总量",
+        "line": "IEPL（套餐标称）"
+      },
+      {
+        "name": "标准流量包",
+        "price": "¥549",
+        "period": "一次性",
+        "traffic": "420 GB 总量",
+        "line": "IEPL（套餐标称）"
+      },
+      {
+        "name": "精英流量包",
+        "price": "¥1199",
+        "period": "一次性",
+        "traffic": "1000 GB 总量",
+        "line": "IEPL（套餐标称）"
+      }
+    ],
+    "logo": "/images/brands/invisible.webp"
+  },
+  {
+    "slug": "twilight",
+    "name": "暮光加速",
+    "affiliateUrl": "https://varnexa.twilightaff.com/#/?code=tAzDEny5",
+    "verifiedOn": "2026-12-10",
+    "planReference": {
+      "url": "https://gogojichang.cc/airports/twilight/",
+      "kind": "public",
+      "date": "2026-11-12"
+    },
+    "lineReference": "https://jichanghao.com/jichang/muguang/",
+    "plans": [
+      {
+        "name": "年付轻量版",
+        "price": "¥109",
+        "period": "年付",
+        "traffic": "70 GB / 月",
+        "line": "IPLC（套餐标称）"
+      },
+      {
+        "name": "基础版",
+        "price": "¥20",
+        "period": "月付",
+        "traffic": "120 GB / 月",
+        "line": "BGP 调度＋专线出口（标称）"
+      },
+      {
+        "name": "标准版",
+        "price": "¥40",
+        "period": "月付",
+        "traffic": "240 GB / 月",
+        "line": "BGP 调度＋专线出口（标称）"
+      },
+      {
+        "name": "旗舰版",
+        "price": "¥100",
+        "period": "月付",
+        "traffic": "700 GB / 月",
+        "line": "BGP 调度＋专线出口（标称）"
+      },
+      {
+        "name": "至尊版",
+        "price": "¥180",
+        "period": "月付",
+        "traffic": "1500 GB / 月",
+        "line": "BGP 调度＋专线出口（标称）"
+      },
+      {
+        "name": "独享定制节点",
+        "price": "¥680",
+        "period": "月付",
+        "traffic": "500 GB / 月",
+        "line": "独立带宽（定制说明）"
+      },
+      {
+        "name": "不限时轻量包",
+        "price": "¥219",
+        "period": "一次性",
+        "traffic": "150 GB 总量",
+        "line": "BGP 调度＋专线出口（标称）"
+      },
+      {
+        "name": "不限时标准包",
+        "price": "¥529",
+        "period": "一次性",
+        "traffic": "400 GB 总量",
+        "line": "BGP 调度＋专线出口（标称）"
+      },
+      {
+        "name": "不限时大容量包",
+        "price": "¥959",
+        "period": "一次性",
+        "traffic": "800 GB 总量",
+        "line": "BGP 调度＋专线出口（标称）"
+      }
+    ],
+    "logo": "/images/brands/twilight.webp"
+  },
+  {
+    "slug": "breezenet",
+    "name": "微风网络 Breezenet",
+    "affiliateUrl": "https://edp01.breezenetaff.com/#/?code=4KDOroY0",
+    "verifiedOn": "2026-12-10",
+    "planReference": {
+      "url": "https://vpncompass.cc/reviews/breezenet/",
+      "kind": "public",
+      "date": "2026-12-05"
+    },
+    "lineReference": "https://jichangblogger.net/jichang/weifeng/",
+    "planNotes": [
+      {
+        "text": "三档月付曾出现 ¥25／¥55／¥125 和 ¥27／¥57／¥127 两组报价，下单时以账号页面为准。",
+        "source": "https://www.breezenetwork.homes/pricing/"
+      }
+    ],
+    "plans": [
+      {
+        "name": "清风",
+        "price": "¥137",
+        "period": "年付",
+        "traffic": "100 GB / 月",
+        "line": "IEPL / IPLC（线路待确认）"
+      },
+      {
+        "name": "乘风",
+        "price": "¥25",
+        "period": "月付",
+        "traffic": "200 GB / 月",
+        "line": "IEPL / IPLC（线路待确认）"
+      },
+      {
+        "name": "破风",
+        "price": "¥55",
+        "period": "月付",
+        "traffic": "500 GB / 月",
+        "line": "IEPL / IPLC（线路待确认）"
+      },
+      {
+        "name": "御风",
+        "price": "¥125",
+        "period": "月付",
+        "traffic": "1200 GB / 月",
+        "line": "IEPL / IPLC（线路待确认）"
+      },
+      {
+        "name": "信风不限时",
+        "price": "¥200",
+        "period": "一次性",
+        "traffic": "270 GB 总量",
+        "line": "IEPL / IPLC（线路待确认）"
+      },
+      {
+        "name": "长风不限时",
+        "price": "¥370",
+        "period": "一次性",
+        "traffic": "570 GB 总量",
+        "line": "IEPL / IPLC（线路待确认）"
+      }
+    ],
+    "logo": "/images/brands/breezenet.webp"
+  },
+  {
+    "slug": "dalaocloud",
+    "name": "大佬云",
+    "affiliateUrl": "https://vip.dalaocloud.com/#/?code=05KusH3b",
+    "verifiedOn": "2026-12-10",
+    "planReference": {
+      "url": "https://pqjichang.com/jichang/dalaoyun/",
+      "kind": "public",
+      "date": "2026-12-05"
+    },
+    "planNotes": [
+      {
+        "text": "10 月的面板记录中，¥19.99 档名为「初云·福利版」，流量字段为 100 GB，卡片曾写 120 GB。不限时包的旧报价也不同。本表列 12 月记录，购买前需核对。",
+        "source": "https://fishnetwork.blog/providers/dalaoyun/"
+      }
+    ],
+    "plans": [
+      {
+        "name": "年付活动包",
+        "price": "¥96",
+        "period": "年付",
+        "traffic": "60 GB / 月",
+        "line": "IPLC（套餐标称）"
+      },
+      {
+        "name": "福利版",
+        "price": "¥19.99",
+        "period": "月付",
+        "traffic": "100 GB / 月",
+        "line": "IEPL（套餐标称）",
+        "note": "历史说明曾写 120 GB，额度以面板为准。"
+      },
+      {
+        "name": "初云·进阶版",
+        "price": "¥25",
+        "period": "月付",
+        "traffic": "150 GB / 月",
+        "line": "IEPL（套餐标称）"
+      },
+      {
+        "name": "凌云·基础版",
+        "price": "¥43",
+        "period": "月付",
+        "traffic": "300 GB / 月",
+        "line": "IPLC（套餐标称）"
+      },
+      {
+        "name": "御云·高级版",
+        "price": "¥73",
+        "period": "月付",
+        "traffic": "600 GB / 月",
+        "line": "IPLC（套餐标称）"
+      },
+      {
+        "name": "闲云·随心包",
+        "price": "¥268",
+        "period": "一次性",
+        "traffic": "200 GB 总量",
+        "line": "线路待确认",
+        "note": "12 月记录；旧记录有不同价格和额度。"
+      }
+    ],
+    "logo": "/images/brands/dalaocloud.webp"
+  },
+  {
+    "slug": "wavenet",
+    "name": "浪网 WaveNet",
+    "affiliateUrl": "https://varnexa.wavenetaff.com/#/?code=j468t9eF",
+    "verifiedOn": "2026-12-10",
+    "planReference": {
+      "url": "https://gogojichang.cc/airports/wavenet/",
+      "kind": "public",
+      "date": "2026-11-13"
+    },
+    "plans": [
+      {
+        "name": "年付标准",
+        "price": "¥119",
+        "period": "年付",
+        "traffic": "80 GB / 月",
+        "line": "IPLC（套餐标称）"
+      },
+      {
+        "name": "入门",
+        "price": "¥30",
+        "period": "月付",
+        "traffic": "150 GB / 月",
+        "line": "BGP 调度＋专线出口（标称）"
+      },
+      {
+        "name": "进阶",
+        "price": "¥70",
+        "period": "月付",
+        "traffic": "400 GB / 月",
+        "line": "BGP 调度＋专线出口（标称）"
+      },
+      {
+        "name": "高端",
+        "price": "¥120",
+        "period": "月付",
+        "traffic": "800 GB / 月",
+        "line": "BGP 调度＋专线出口（标称）"
+      },
+      {
+        "name": "商业",
+        "price": "¥200",
+        "period": "月付",
+        "traffic": "2000 GB / 月",
+        "line": "BGP 调度＋专线出口（标称）"
+      },
+      {
+        "name": "定制线路包",
+        "price": "¥680",
+        "period": "月付",
+        "traffic": "500 GB / 月",
+        "line": "定制线路，细节待确认"
+      },
+      {
+        "name": "小流量包",
+        "price": "¥239",
+        "period": "一次性",
+        "traffic": "180 GB 总量",
+        "line": "线路待确认"
+      },
+      {
+        "name": "标准流量包",
+        "price": "¥569",
+        "period": "一次性",
+        "traffic": "450 GB 总量",
+        "line": "线路待确认"
+      },
+      {
+        "name": "精英流量包",
+        "price": "¥1099",
+        "period": "一次性",
+        "traffic": "900 GB 总量",
+        "line": "线路待确认"
+      }
+    ],
+    "logo": "/images/brands/wavenet.webp"
+  },
+  {
+    "slug": "laddercloud",
+    "name": "梯子云 LadderCloud",
+    "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=KSmLLEnR",
+    "verifiedOn": "2026-12-10",
+    "planReference": {
+      "url": "https://nextin.vip/reviews/laddercloud/",
+      "kind": "public"
+    },
+    "lineReference": "https://dailituijian.blog/ceping/tiziyun/",
+    "plans": [
+      {
+        "name": "天梯随行·年度保活",
+        "price": "¥89",
+        "period": "年付",
+        "traffic": "60 GB / 月",
+        "line": "IEPL（标称）"
+      },
+      {
+        "name": "初阶网络·基础视界",
+        "price": "¥25",
+        "period": "月付",
+        "traffic": "125 GB / 月",
+        "line": "IEPL（标称）"
+      },
+      {
+        "name": "中阶加速·极清多线",
+        "price": "¥60",
+        "period": "月付",
+        "traffic": "350 GB / 月",
+        "line": "IEPL（标称）"
+      },
+      {
+        "name": "高阶专线·全球智联",
+        "price": "¥110",
+        "period": "月付",
+        "traffic": "750 GB / 月",
+        "line": "IEPL（标称）"
+      },
+      {
+        "name": "顶阶商业·全球骨干",
+        "price": "¥190",
+        "period": "月付",
+        "traffic": "1600 GB / 月",
+        "line": "IEPL（标称）"
+      },
+      {
+        "name": "轻量买断包",
+        "price": "¥169",
+        "period": "一次性",
+        "traffic": "120 GB 总量",
+        "line": "档位线路待确认"
+      },
+      {
+        "name": "标准买断包",
+        "price": "¥449",
+        "period": "一次性",
+        "traffic": "350 GB 总量",
+        "line": "档位线路待确认"
+      },
+      {
+        "name": "精英买断包",
+        "price": "¥849",
+        "period": "一次性",
+        "traffic": "700 GB 总量",
+        "line": "档位线路待确认"
+      },
+      {
+        "name": "云端独享·私人定制",
+        "price": "¥680",
+        "period": "月付",
+        "traffic": "500 GB / 月",
+        "line": "定制专线（套餐标称）"
+      }
+    ],
+    "logo": "/images/brands/laddercloud.webp"
+  },
+  {
+    "slug": "flyv",
+    "name": "飞V",
+    "affiliateUrl": "https://varnexa.flyvaff.com/#/?code=IC0p64fi",
+    "verifiedOn": "2026-12-10",
+    "planReference": {
+      "url": "https://www.flyv.site/pricing/",
+      "kind": "brand"
+    },
+    "lineReference": "https://www.flyv.site/network/",
+    "plans": [
+      {
+        "name": "年付标准轻量版",
+        "price": "¥99",
+        "period": "年付",
+        "traffic": "65 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "入门方案",
+        "price": "¥25",
+        "period": "月付",
+        "traffic": "150 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "进阶方案",
+        "price": "¥50",
+        "period": "月付",
+        "traffic": "380 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "高端方案",
+        "price": "¥110",
+        "period": "月付",
+        "traffic": "800 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "商业方案",
+        "price": "¥190",
+        "period": "月付",
+        "traffic": "1800 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "小流量包",
+        "price": "¥189",
+        "period": "一次性",
+        "traffic": "130 GB 总量",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "标准流量包",
+        "price": "¥479",
+        "period": "一次性",
+        "traffic": "380 GB 总量",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "精英流量包",
+        "price": "¥799",
+        "period": "一次性",
+        "traffic": "600 GB 总量",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "独享黄金专线",
+        "price": "¥680",
+        "period": "月付",
+        "traffic": "500 GB / 月",
+        "line": "独享专线（标称）"
+      },
+      {
+        "name": "入门方案",
+        "price": "¥71.25",
+        "period": "季付",
+        "traffic": "150 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "入门方案",
+        "price": "¥135",
+        "period": "半年付",
+        "traffic": "150 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "入门方案",
+        "price": "¥255",
+        "period": "年付",
+        "traffic": "150 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "入门方案",
+        "price": "¥480",
+        "period": "两年付",
+        "traffic": "150 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "入门方案",
+        "price": "¥675",
+        "period": "三年付",
+        "traffic": "150 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "进阶方案",
+        "price": "¥142.5",
+        "period": "季付",
+        "traffic": "380 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "进阶方案",
+        "price": "¥270",
+        "period": "半年付",
+        "traffic": "380 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "进阶方案",
+        "price": "¥510",
+        "period": "年付",
+        "traffic": "380 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "进阶方案",
+        "price": "¥960",
+        "period": "两年付",
+        "traffic": "380 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "进阶方案",
+        "price": "¥1350",
+        "period": "三年付",
+        "traffic": "380 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "高端方案",
+        "price": "¥313.5",
+        "period": "季付",
+        "traffic": "800 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "高端方案",
+        "price": "¥594",
+        "period": "半年付",
+        "traffic": "800 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "高端方案",
+        "price": "¥1122",
+        "period": "年付",
+        "traffic": "800 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "高端方案",
+        "price": "¥2112",
+        "period": "两年付",
+        "traffic": "800 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "高端方案",
+        "price": "¥2970",
+        "period": "三年付",
+        "traffic": "800 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "商业方案",
+        "price": "¥541.5",
+        "period": "季付",
+        "traffic": "1800 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "商业方案",
+        "price": "¥1026",
+        "period": "半年付",
+        "traffic": "1800 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "商业方案",
+        "price": "¥1938",
+        "period": "年付",
+        "traffic": "1800 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "商业方案",
+        "price": "¥3648",
+        "period": "两年付",
+        "traffic": "1800 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      },
+      {
+        "name": "商业方案",
+        "price": "¥5130",
+        "period": "三年付",
+        "traffic": "1800 GB / 月",
+        "line": "IEPL＋BGP 接入（标称）"
+      }
+    ],
+    "logo": "/images/brands/flyv.webp"
+  },
+  {
+    "slug": "lingdong",
+    "name": "灵动云",
+    "affiliateUrl": "https://varnexa.lingdongaff.com/#/?code=QcRK6OPG",
+    "verifiedOn": "2026-12-10",
+    "planReference": {
+      "url": "https://lingdongyun.site/",
+      "kind": "brand"
+    },
+    "plans": [
+      {
+        "name": "灵动·穿云",
+        "price": "¥99",
+        "period": "年付",
+        "traffic": "70 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "灵动·拂风",
+        "price": "¥20",
+        "period": "月付",
+        "traffic": "100 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "灵动·驭浪",
+        "price": "¥50",
+        "period": "月付",
+        "traffic": "300 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "灵动·破晓",
+        "price": "¥100",
+        "period": "月付",
+        "traffic": "700 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "灵动·凌霄",
+        "price": "¥180",
+        "period": "月付",
+        "traffic": "1500 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "闲云小流量包",
+        "price": "¥199",
+        "period": "一次性",
+        "traffic": "150 GB 总量",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "惊云标准流量包",
+        "price": "¥499",
+        "period": "一次性",
+        "traffic": "400 GB 总量",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "飞云精英流量包",
+        "price": "¥899",
+        "period": "一次性",
+        "traffic": "800 GB 总量",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "至尊私人定制",
+        "price": "¥680",
+        "period": "月付",
+        "traffic": "500 GB / 月",
+        "line": "独享专线（标称）"
+      },
+      {
+        "name": "灵动·拂风",
+        "price": "¥57",
+        "period": "季付",
+        "traffic": "100 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "灵动·拂风",
+        "price": "¥108",
+        "period": "半年付",
+        "traffic": "100 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "灵动·拂风",
+        "price": "¥204",
+        "period": "年付",
+        "traffic": "100 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "灵动·驭浪",
+        "price": "¥142.5",
+        "period": "季付",
+        "traffic": "300 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "灵动·驭浪",
+        "price": "¥270",
+        "period": "半年付",
+        "traffic": "300 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "灵动·驭浪",
+        "price": "¥510",
+        "period": "年付",
+        "traffic": "300 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "灵动·破晓",
+        "price": "¥285",
+        "period": "季付",
+        "traffic": "700 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "灵动·破晓",
+        "price": "¥540",
+        "period": "半年付",
+        "traffic": "700 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "灵动·破晓",
+        "price": "¥1020",
+        "period": "年付",
+        "traffic": "700 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "灵动·凌霄",
+        "price": "¥513",
+        "period": "季付",
+        "traffic": "1500 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "灵动·凌霄",
+        "price": "¥972",
+        "period": "半年付",
+        "traffic": "1500 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      },
+      {
+        "name": "灵动·凌霄",
+        "price": "¥1836",
+        "period": "年付",
+        "traffic": "1500 GB / 月",
+        "line": "IEPL / IPLC 优化（标称）"
+      }
+    ],
+    "logo": "/images/brands/lingdong.webp"
+  },
+  {
+    "slug": "globalcloud",
+    "name": "全球云",
+    "affiliateUrl": "https://sswdh.gcvipaff.com/#/?code=NE1AcNIX",
+    "verifiedOn": "2026-12-10",
+    "planReference": {
+      "url": "https://jichangzhaji.blog/collection/globalcloud/",
+      "kind": "public",
+      "date": "2026-11-24"
+    },
+    "lineReference": "https://tizifast.com/reviews/global-cloud/",
+    "planNotes": [
+      {
+        "text": "线路按套餐命名登记。BGP 接入或调度不能说明跨境段采用哪种线路。轻量年付的重置条款仍需以套餐页为准。",
+        "source": "https://jichangnode.wiki/brands/globalcloud/"
+      }
+    ],
+    "plans": [
+      {
+        "name": "轻量版",
+        "price": "¥99",
+        "period": "年付",
+        "traffic": "59 GB（重置周期待确认）",
+        "line": "线路待确认"
+      },
+      {
+        "name": "入门方案",
+        "price": "¥20",
+        "period": "月付",
+        "traffic": "120 GB / 月",
+        "line": "BGP 智能优化（套餐标称）"
+      },
+      {
+        "name": "进阶方案",
+        "price": "¥40",
+        "period": "月付",
+        "traffic": "300 GB / 月",
+        "line": "BGP 智能优化（套餐标称）"
+      },
+      {
+        "name": "高端方案",
+        "price": "¥100",
+        "period": "月付",
+        "traffic": "700 GB / 月",
+        "line": "BGP 智能优化（套餐标称）"
+      },
+      {
+        "name": "商业方案",
+        "price": "¥180",
+        "period": "月付",
+        "traffic": "1500 GB / 月",
+        "line": "BGP 智能优化（套餐标称）"
+      },
+      {
+        "name": "不限时轻量包",
+        "price": "¥100",
+        "period": "一次性",
+        "traffic": "100 GB 总量",
+        "line": "BGP 智能优化（套餐标称）"
+      },
+      {
+        "name": "不限时中量包",
+        "price": "¥360",
+        "period": "一次性",
+        "traffic": "400 GB 总量",
+        "line": "BGP 智能优化（套餐标称）"
+      },
+      {
+        "name": "不限时海量包",
+        "price": "¥700",
+        "period": "一次性",
+        "traffic": "800 GB 总量",
+        "line": "BGP 智能优化（套餐标称）"
+      },
+      {
+        "name": "独享私人节点",
+        "price": "¥680",
+        "period": "月付",
+        "traffic": "500 GB / 月",
+        "line": "定制专线（套餐标称）"
+      }
+    ],
+    "logo": "/images/brands/globalcloud.webp"
+  },
+  {
+    "slug": "worryfree",
+    "name": "无忧链接",
+    "affiliateUrl": "https://wep01.worryfreeaff.com/#/?code=56A0RTpU",
+    "verifiedOn": "2026-12-10",
+    "planReference": {
+      "url": "https://tiziclash.biz/brands/wuyou/pricing/",
+      "kind": "public"
+    },
+    "lineReference": "https://xianlulab.com/providers/wuyoulianjie",
+    "plans": [
+      {
+        "name": "MINI 链接",
+        "price": "¥79",
+        "period": "年付",
+        "traffic": "40 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "舒心链接",
+        "price": "¥19",
+        "period": "月付",
+        "traffic": "100 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "省心链接",
+        "price": "¥33",
+        "period": "月付",
+        "traffic": "200 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "随心链接",
+        "price": "¥77",
+        "period": "月付",
+        "traffic": "500 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "忘忧链接",
+        "price": "¥117",
+        "period": "月付",
+        "traffic": "1000 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "100G 不限时",
+        "price": "¥108",
+        "period": "一次性",
+        "traffic": "100 GB 总量",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "300G 不限时",
+        "price": "¥298",
+        "period": "一次性",
+        "traffic": "300 GB 总量",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "舒心链接",
+        "price": "¥51",
+        "period": "季付",
+        "traffic": "100 GB / 月",
+        "line": "IPLC（标称）",
+        "source": "https://xianlulab.com/providers/wuyoulianjie"
+      },
+      {
+        "name": "舒心链接",
+        "price": "¥96",
+        "period": "半年付",
+        "traffic": "100 GB / 月",
+        "line": "IPLC（标称）",
+        "source": "https://xianlulab.com/providers/wuyoulianjie"
+      },
+      {
+        "name": "舒心链接",
+        "price": "¥182",
+        "period": "年付",
+        "traffic": "100 GB / 月",
+        "line": "IPLC（标称）",
+        "source": "https://xianlulab.com/providers/wuyoulianjie"
+      },
+      {
+        "name": "省心链接",
+        "price": "¥89",
+        "period": "季付",
+        "traffic": "200 GB / 月",
+        "line": "IPLC（标称）",
+        "source": "https://xianlulab.com/providers/wuyoulianjie"
+      },
+      {
+        "name": "省心链接",
+        "price": "¥168",
+        "period": "半年付",
+        "traffic": "200 GB / 月",
+        "line": "IPLC（标称）",
+        "source": "https://xianlulab.com/providers/wuyoulianjie"
+      },
+      {
+        "name": "省心链接",
+        "price": "¥316",
+        "period": "年付",
+        "traffic": "200 GB / 月",
+        "line": "IPLC（标称）",
+        "source": "https://xianlulab.com/providers/wuyoulianjie"
+      },
+      {
+        "name": "随心链接",
+        "price": "¥207",
+        "period": "季付",
+        "traffic": "500 GB / 月",
+        "line": "IPLC（标称）",
+        "source": "https://xianlulab.com/providers/wuyoulianjie"
+      },
+      {
+        "name": "随心链接",
+        "price": "¥398",
+        "period": "半年付",
+        "traffic": "500 GB / 月",
+        "line": "IPLC（标称）",
+        "source": "https://xianlulab.com/providers/wuyoulianjie"
+      },
+      {
+        "name": "随心链接",
+        "price": "¥739",
+        "period": "年付",
+        "traffic": "500 GB / 月",
+        "line": "IPLC（标称）",
+        "source": "https://xianlulab.com/providers/wuyoulianjie"
+      },
+      {
+        "name": "忘忧链接",
+        "price": "¥315",
+        "period": "季付",
+        "traffic": "1000 GB / 月",
+        "line": "IPLC（标称）",
+        "source": "https://xianlulab.com/providers/wuyoulianjie"
+      },
+      {
+        "name": "忘忧链接",
+        "price": "¥596",
+        "period": "半年付",
+        "traffic": "1000 GB / 月",
+        "line": "IPLC（标称）",
+        "source": "https://xianlulab.com/providers/wuyoulianjie"
+      },
+      {
+        "name": "忘忧链接",
+        "price": "¥1123",
+        "period": "年付",
+        "traffic": "1000 GB / 月",
+        "line": "IPLC（标称）",
+        "source": "https://xianlulab.com/providers/wuyoulianjie"
+      }
+    ],
+    "logo": "/images/brands/worryfree.webp"
+  },
+  {
+    "slug": "firefly",
+    "name": "Firefly机场",
+    "affiliateUrl": "https://vip02.fireflyaff.com/#/?code=Fes6j9rn",
+    "verifiedOn": "2026-12-10",
+    "planReference": {
+      "url": "https://tizidashi.com/airport/firefly/",
+      "kind": "public",
+      "date": "2026-11-16"
+    },
+    "lineReference": "https://sanmaojichang1.com.cn/iplc/firefly",
+    "plans": [
+      {
+        "name": "Firefly 年付版",
+        "price": "¥96",
+        "period": "年付",
+        "traffic": "60 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "Firefly Lite",
+        "price": "¥25",
+        "period": "月付",
+        "traffic": "150 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "Firefly Plus",
+        "price": "¥45",
+        "period": "月付",
+        "traffic": "300 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "Firefly Blaze",
+        "price": "¥85",
+        "period": "月付",
+        "traffic": "600 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "Firefly Nova",
+        "price": "¥150",
+        "period": "月付",
+        "traffic": "1000 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "Firefly 不限时",
+        "price": "¥100",
+        "period": "一次性",
+        "traffic": "100 GB 总量",
+        "line": "IPLC（标称）"
+      }
+    ],
+    "logo": "/images/brands/firefly.webp"
+  },
+  {
+    "slug": "civet",
+    "name": "灵猫",
+    "affiliateUrl": "https://vip02.civetaff.com/#/?code=kZlRw46w",
+    "verifiedOn": "2026-12-10",
+    "planReference": {
+      "url": "https://jichangwang.blog/reviews/lingmao/",
+      "kind": "public",
+      "date": "2026-10-25"
+    },
+    "plans": [
+      {
+        "name": "年付小包",
+        "price": "¥85",
+        "period": "年付",
+        "traffic": "45 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "Small",
+        "price": "¥25",
+        "period": "月付",
+        "traffic": "150 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "Big",
+        "price": "¥45",
+        "period": "月付",
+        "traffic": "300 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "Small",
+        "price": "¥65",
+        "period": "季付",
+        "traffic": "150 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "Big",
+        "price": "¥125",
+        "period": "季付",
+        "traffic": "300 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "Small",
+        "price": "¥195",
+        "period": "年付",
+        "traffic": "150 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "Big",
+        "price": "¥295",
+        "period": "年付",
+        "traffic": "300 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "不限时 Smail",
+        "price": "¥100",
+        "period": "一次性",
+        "traffic": "100 GB 总量",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "不限时 Big",
+        "price": "¥350",
+        "period": "一次性",
+        "traffic": "500 GB 总量",
+        "line": "IPLC（标称）"
+      }
+    ],
+    "logo": "/images/brands/civet.webp"
+  },
+  {
+    "slug": "flashleap",
+    "name": "闪跃 FlashLeap",
+    "affiliateUrl": "https://vip02.flashleapaff.com/#/?code=FkCGEeaC",
+    "verifiedOn": "2026-12-10",
+    "planReference": {
+      "url": "https://jichang.team/jichang/shanyue/",
+      "kind": "public",
+      "date": "2026-09-25"
+    },
+    "planNotes": [
+      {
+        "text": "飞跃的年付价有 ¥422 和 ¥442 两种报价，本表显示月付价，年付以结账页为准。",
+        "source": "https://towernav.com/airports/flashleap/"
+      }
+    ],
+    "plans": [
+      {
+        "name": "闪跃年付版",
+        "price": "¥96",
+        "period": "年付",
+        "traffic": "60 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "闪动 Flicker",
+        "price": "¥24",
+        "period": "月付",
+        "traffic": "150 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "飞跃 Leap",
+        "price": "¥44",
+        "period": "月付",
+        "traffic": "300 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "瞬移 Teleport",
+        "price": "¥84",
+        "period": "月付",
+        "traffic": "600 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "跃迁 Warp",
+        "price": "¥134",
+        "period": "月付",
+        "traffic": "1000 GB / 月",
+        "line": "IPLC（标称）"
+      }
+    ],
+    "logo": "/images/brands/flashleap.webp"
+  },
+  {
+    "slug": "kuajiecloud",
+    "name": "跨界云",
+    "affiliateUrl": "https://vip02.kuajieaff.com/#/?code=VfWeYwHM",
+    "verifiedOn": "2026-12-10",
+    "planReference": {
+      "url": "https://jichangblogger.net/jichang/kuajie/",
+      "kind": "public",
+      "date": "2026-11-25"
+    },
+    "plans": [
+      {
+        "name": "跨界年付版",
+        "price": "¥96",
+        "period": "年付",
+        "traffic": "60 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "轻云 Lite",
+        "price": "¥20",
+        "period": "月付",
+        "traffic": "120 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "跃云 Leap",
+        "price": "¥40",
+        "period": "月付",
+        "traffic": "330 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "凌云 Soar",
+        "price": "¥90",
+        "period": "月付",
+        "traffic": "830 GB / 月",
+        "line": "IPLC（标称）"
+      },
+      {
+        "name": "无界 Infinity",
+        "price": "¥130",
+        "period": "月付",
+        "traffic": "1800 GB / 月",
+        "line": "IPLC（标称）"
+      }
+    ],
+    "logo": "/images/brands/kuajiecloud.webp"
+  }
+]

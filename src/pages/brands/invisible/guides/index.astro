@@ -1,0 +1,305 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import ContentLayout from '../../../../layouts/ContentLayout.astro';
+import { invisibleGuideCategories, invisibleGuidesPath } from '../../../../data/invisible-guide-categories';
+import type { GuideSearchBlock } from '../../../../data/guide-search-text';
+
+const entries = (await getCollection('invisibleGuides')).sort((a, b) => a.data.order - b.data.order);
+const groups = Object.entries(invisibleGuideCategories).map(([id, title]) => ({
+  id, title, entries: entries.filter(({ data }) => data.category === id),
+})).filter((group) => group.entries.length > 0);
+
+function guideSearchBody(rendered: CollectionEntry<'invisibleGuides'>['rendered']) {
+  const metadata = rendered?.metadata;
+  const { guideSearchParagraphs: paragraphs = [] } = (metadata?.frontmatter ?? {}) as {
+    guideSearchParagraphs?: GuideSearchBlock[];
+  };
+  const headings = (metadata?.headings ?? []) as MarkdownHeading[];
+  return JSON.stringify({
+    paragraphs,
+    headings: headings.map(({ slug, text }) => ({ id: slug, text })),
+  });
+}
+---
+<ContentLayout title="隐形人机场专题指南目录" heading="隐形人专题指南" description={`共 ${entries.length} 篇，按选购、设备、线路、流量和订单售后分类。`} parent={['隐形人机场', '/brands/invisible/']}>
+  <form class="guide-filters panel" role="search" aria-label="搜索使用指南" data-guide-filters hidden>
+    <label>
+      搜索标题和正文
+      <input type="search" name="q" placeholder="例如 Nextin、付款未到账、流量刷新" maxlength="100" />
+    </label>
+    <label>
+      分类
+      <select name="category">
+        <option value="">全部分类</option>
+        {groups.map(({ id, title }) => <option value={id}>{title}</option>)}
+      </select>
+    </label>
+    <label class="guide-unread-toggle">
+      <input name="unread" type="checkbox" /> 只看未查看
+    </label>
+    <button class="button guide-reset" type="button" data-guide-reset>清除筛选</button>
+  </form>
+  <p class="guide-filter-status" role="status" data-guide-count hidden></p>
+  <nav class="brand-guide-nav panel" aria-label="指南分类" data-guide-jump-links>
+    {groups.map(({ id, title }) => <a class="text-link" href={`#${id}`}>{title}</a>)}
+  </nav>
+  <div class="empty-state panel" data-guide-empty hidden>
+    <h2 data-guide-empty-title>没有匹配的指南</h2>
+    <p data-guide-empty-hint>试试更短的关键词，或切换到全部分类。</p>
+  </div>
+  {groups.map(({ id, title, entries: guides }) => <section class="home-section" id={id} aria-labelledby={`${id}-title`} data-guide-category={id}>
+    <h2 id={`${id}-title`}>{title}</h2>
+    <div class="guide-grid">
+      {guides.map(({ id: slug, data, rendered }) => <a class="guide-card panel" href={`${invisibleGuidesPath}${slug}/`} data-guide-id={slug} data-guide-body={guideSearchBody(rendered)}>
+        <div class="guide-result-heading">
+          <h3>{data.title}</h3>
+          <span class="guide-viewed-badge" aria-hidden="true">已查看</span>
+        </div>
+        <p>{data.description}</p>
+        <p class="guide-snippet" data-guide-snippet hidden></p>
+      </a>)}
+    </div>
+  </section>)}
+</ContentLayout>
+<script>
+  import { getMatches, getSearchTerms, guideResultsScrollParam, markedText, normalizeSearchText, type GuideSearchBlock } from '../../../../data/guide-search-text';
+  import { getGuideViews, guideUnreadOnlyParam, guideViewKey, returnedGuideParam, saveGuideResults, type GuideSearchResult } from '../../../../data/guide-search-views';
+
+  const indexBlock = (block: GuideSearchBlock) => ({ ...block, folded: normalizeSearchText(block.text) });
+
+  function findBestMatch(blocks: ReturnType<typeof indexBlock>[], terms: string[]) {
+    let best: (typeof blocks)[number] | undefined;
+    let bestScore = 0;
+    for (const block of blocks) {
+      const score = terms.filter((term) => block.folded.includes(term)).length;
+      if (score > bestScore) {
+        best = block;
+        bestScore = score;
+      }
+      if (bestScore === terms.length) break;
+    }
+    return best;
+  }
+
+  const form = document.querySelector<HTMLFormElement>('[data-guide-filters]');
+  if (form) {
+    const search = form.querySelector<HTMLInputElement>('input[name="q"]')!;
+    const category = form.querySelector<HTMLSelectElement>('select[name="category"]')!;
+    const unreadOnly = form.querySelector<HTMLInputElement>('input[name="unread"]')!;
+    const status = document.querySelector<HTMLElement>('[data-guide-count]')!;
+    const empty = document.querySelector<HTMLElement>('[data-guide-empty]')!;
+    const emptyTitle = empty.querySelector<HTMLElement>('[data-guide-empty-title]')!;
+    const emptyHint = empty.querySelector<HTMLElement>('[data-guide-empty-hint]')!;
+    const jumpLinks = document.querySelector<HTMLElement>('[data-guide-jump-links]')!;
+    const params = new URLSearchParams(location.search);
+    search.value = params.get('q')?.slice(0, search.maxLength) ?? '';
+    category.value = params.get('category') ?? '';
+    if (category.selectedIndex === -1) category.value = '';
+    unreadOnly.checked = params.get(guideUnreadOnlyParam) === '1';
+    const initialKey = guideViewKey(search.value, category.value);
+    const returnedGuide = params.get(returnedGuideParam);
+
+    const groups = [...document.querySelectorAll<HTMLElement>('[data-guide-category]')].map((section) => ({
+      section,
+      id: section.dataset.guideCategory,
+      guides: [...section.querySelectorAll<HTMLAnchorElement>('[data-guide-body]')].map((card) => {
+        const title = card.querySelector('h3')!;
+        const description = card.querySelector('p')!;
+        const snippet = card.querySelector<HTMLParagraphElement>('[data-guide-snippet]')!;
+        const badge = card.querySelector<HTMLElement>('.guide-viewed-badge')!;
+        const titleText = title.textContent ?? '';
+        const descriptionText = description.textContent ?? '';
+        const indexed = JSON.parse(card.dataset.guideBody!) as { paragraphs: GuideSearchBlock[]; headings: GuideSearchBlock[] };
+        const paragraphs = indexed.paragraphs.map(indexBlock);
+        const headings = indexed.headings.map(indexBlock);
+        const saveScroll = () => {
+          const destination = new URL(card.href);
+          destination.searchParams.set(guideResultsScrollParam, String(window.scrollY));
+          card.href = destination.href;
+        };
+        card.addEventListener('pointerdown', saveScroll);
+        card.addEventListener('click', saveScroll);
+        return {
+          card, id: card.dataset.guideId!, path: card.getAttribute('href')!, title, description, snippet, badge, titleText, descriptionText, paragraphs, headings,
+          text: [normalizeSearchText(titleText), normalizeSearchText(descriptionText), ...[...paragraphs, ...headings].map(({ folded }) => folded)].join(' '),
+        };
+      }),
+    }));
+
+    const update = () => {
+      const key = guideViewKey(search.value, category.value);
+      const state = getGuideViews(key);
+      const recent = state.recent ?? (initialKey === key ? returnedGuide : null);
+      const terms = getSearchTerms(search.value);
+      const query = new URLSearchParams();
+      if (terms.length > 0) query.set('q', search.value);
+      if (category.value) query.set('category', category.value);
+      if (unreadOnly.checked) query.set(guideUnreadOnlyParam, '1');
+      const results: GuideSearchResult[] = [];
+      let viewed = 0;
+      let visible = 0;
+      for (const { section, id: groupId, guides } of groups) {
+        const inCategory = !category.value || category.value === groupId;
+        let shownInGroup = 0;
+        for (const { card, id, badge, path, text, title, description, snippet, titleText, descriptionText, paragraphs, headings } of guides) {
+          const isRecent = id === recent;
+          const isViewed = isRecent || state.viewed.includes(id);
+          card.toggleAttribute('data-guide-recent', isRecent);
+          card.toggleAttribute('data-guide-viewed', isViewed);
+          badge.setAttribute('aria-hidden', String(!isViewed));
+
+          const matches = inCategory && terms.every((term) => text.includes(term));
+          const match = matches && terms.length > 0
+            ? findBestMatch(paragraphs, terms) ?? findBestMatch(headings, terms)
+            : undefined;
+          if (matches) {
+            results.push({ id, anchor: match?.id });
+            if (isViewed) viewed++;
+          }
+          card.hidden = !matches || (unreadOnly.checked && isViewed);
+          if (card.hidden) continue;
+          shownInGroup++;
+
+          title.textContent = titleText;
+          description.textContent = descriptionText;
+          snippet.hidden = true;
+          snippet.textContent = '';
+          const destination = query.size > 0 ? `${path}?${query}` : path;
+          card.href = destination;
+          if (terms.length === 0) continue;
+
+          title.replaceChildren(markedText(titleText, getMatches(titleText, terms)));
+          description.replaceChildren(markedText(descriptionText, getMatches(descriptionText, terms)));
+
+          if (!match) continue;
+          card.href = `${destination}#${encodeURIComponent(match.id)}`;
+
+          const highlights = getMatches(match.text, terms);
+          const first = highlights[0];
+          if (!first) continue;
+          const start = Math.max(0, first.start - 28);
+          const end = Math.min(match.text.length, Math.max(start + 100, first.end + 16));
+          snippet.replaceChildren(start > 0 ? '…' : '', markedText(match.text, highlights, start, end), end < match.text.length ? '…' : '');
+          snippet.hidden = false;
+        }
+        section.hidden = shownInGroup === 0;
+        visible += shownInGroup;
+      }
+      saveGuideResults(key, results);
+      const total = results.length;
+      const filtered = Boolean(terms.length || category.value);
+      jumpLinks.hidden = filtered || unreadOnly.checked;
+      empty.hidden = visible !== 0;
+      emptyTitle.textContent = total > 0 ? '匹配的指南都已查看' : '没有匹配的指南';
+      emptyHint.textContent = total > 0 ? '取消「只看未查看」可重新浏览这些指南。' : '试试更短的关键词，或切换到全部分类。';
+      status.textContent = `${filtered ? '找到' : '共'} ${total} 篇指南 · 已查看 ${viewed} 篇 · 未查看 ${total - viewed} 篇`;
+    };
+
+    search.addEventListener('input', update);
+    category.addEventListener('change', update);
+    unreadOnly.addEventListener('change', update);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      update();
+    });
+    form.querySelector('[data-guide-reset]')?.addEventListener('click', () => {
+      form.reset();
+      update();
+      search.focus();
+    });
+    form.hidden = false;
+    status.hidden = false;
+    update();
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) update();
+    });
+    const savedScroll = params.get(guideResultsScrollParam);
+    if (savedScroll !== null) {
+      const top = Number(savedScroll);
+      if (Number.isFinite(top) && top >= 0) {
+        requestAnimationFrame(() => window.scrollTo({ top, behavior: 'instant' }));
+      }
+    }
+  }
+</script>
+<style>
+  .guide-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(150px, auto) auto auto;
+    align-items: end;
+    gap: 10px 14px;
+    padding: 14px 16px;
+  }
+  .guide-filters label {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+    color: var(--muted-strong);
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .guide-filters input[type="search"], .guide-filters select {
+    min-height: 45px;
+    min-width: 0;
+    padding: 9px 12px;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    font-size: 16px;
+  }
+  .guide-filters input::placeholder { color: var(--muted); }
+  .guide-filters .guide-unread-toggle {
+    display: flex;
+    min-height: 45px;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .guide-unread-toggle input { accent-color: var(--accent); }
+  .guide-reset { color: var(--ink); background: var(--panel); border-color: var(--line); }
+  .guide-reset:hover { border-color: var(--accent); }
+  .guide-filter-status { margin: 10px 0; color: #dbeaff; font-size: 13px; }
+  .guide-filter-status ~ .home-section { margin-top: 28px; }
+  .guide-result-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .guide-viewed-badge {
+    visibility: hidden;
+    padding: 1px 6px;
+    border: 1px solid var(--glass-edge);
+    border-radius: 7px;
+    color: var(--muted-strong);
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .guide-card[data-guide-viewed] .guide-viewed-badge { visibility: visible; }
+  .guide-card[data-guide-recent] {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, var(--glass));
+    box-shadow: 0 0 0 1px var(--accent), 0 10px 24px var(--glass-shadow);
+  }
+  .guide-card .guide-snippet {
+    margin-top: 8px;
+    padding-inline-start: 8px;
+    color: var(--muted-strong);
+    border-inline-start: 2px solid var(--accent);
+    overflow-wrap: anywhere;
+  }
+  .guide-card :global(mark) {
+    color: var(--on-primary);
+    background: var(--accent);
+    border-radius: 3px;
+    box-decoration-break: clone;
+  }
+  @media (max-width: 650px) {
+    .guide-filters { grid-template-columns: minmax(0, 1fr) auto; }
+    .guide-filters label:first-child { grid-column: 1 / -1; }
+    .guide-filters .guide-unread-toggle { grid-column: 1 / -1; grid-row: 3; min-height: 32px; }
+  }
+</style>

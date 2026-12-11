@@ -1,0 +1,15 @@
+---
+import { ArrowUpRight, BookOpen } from 'lucide-astro';
+import type { CollectionEntry } from 'astro:content';
+import { topicBySlug } from '../data/topics';
+const { entries } = Astro.props as { entries: CollectionEntry<'articles'>[] };
+---
+<div class="article-grid">
+  {entries.map(({ id, data }) => (
+    <a class="article-card panel" href={`/blog/${id}/`}>
+      <div class="article-meta"><BookOpen size={15} /><span>{topicBySlug.get(data.topic)?.keyword ?? '机场推荐'}</span><ArrowUpRight class="card-arrow" size={17} /></div>
+      <h3>{data.title}</h3>
+      <p>{data.description}</p>
+    </a>
+  ))}
+</div>

@@ -1,0 +1,71 @@
+---
+import type { Brand } from '../data/brands';
+import { getInvisiblePlanRecommendations, invisiblePlanRecommendationsId } from '../data/invisible-plan-recommendations';
+import CouponCode from './CouponCode.astro';
+
+interface Props {
+  brand: Brand;
+}
+
+const { brand } = Astro.props;
+const { coupon, plans } = getInvisiblePlanRecommendations(brand);
+---
+{plans.length > 0 && <section class="home-section" id={invisiblePlanRecommendationsId} aria-labelledby="recommended-plans-title">
+  <h2 id="recommended-plans-title">套餐推荐</h2>
+  <div class="recommendation-note">
+    {coupon && <CouponCode code={coupon.code} offer={coupon.offer} />}
+    <p id="recommended-plans-note">流量和价格均按月列出，实际优惠以结算页为准。</p>
+  </div>
+  <div class="data-table panel" role="region" aria-labelledby="recommended-plans-title" tabindex="0">
+    <table aria-describedby="recommended-plans-note">
+      <thead><tr>
+        <th scope="col">套餐</th>
+        <th scope="col">月流量</th>
+        <th scope="col">原价</th>
+        <th scope="col">券后参考价</th>
+        <th scope="col">适合人群</th>
+      </tr></thead>
+      <tbody>
+        {plans.map(({ plan, label, audience, discountedPrice }) => <tr class:list={{ recommended: label }}>
+          <th scope="row">
+            {plan.name}
+            {label && <span class="recommendation-label">{label}</span>}
+          </th>
+          <td>{plan.traffic.replace(/\s*\/\s*月$/, '')}</td>
+          <td class="plan-amount">{plan.price}</td>
+          <td class="plan-amount recommendation-price">{discountedPrice ?? '—'}</td>
+          <td class="recommendation-audience">{audience}</td>
+        </tr>)}
+      </tbody>
+    </table>
+  </div>
+</section>}
+<style>
+  .recommendation-note {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px 14px;
+    margin-bottom: 10px;
+    color: var(--muted-strong);
+    font-size: 13px;
+  }
+  .recommended { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  .recommendation-label {
+    display: table;
+    margin-top: 5px;
+    padding: 1px 6px;
+    border: 1px solid var(--glass-edge);
+    border-radius: 6px;
+    color: var(--accent);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .recommendation-price { color: var(--accent); font-weight: 750; }
+  .recommendation-audience { color: var(--muted-strong); }
+  @media (max-width: 540px) {
+    .data-table th, .data-table td { padding: 8px 5px; font-size: 12px; }
+    .data-table th { white-space: normal; }
+    .data-table th[scope="row"] { min-width: 70px; }
+  }
+</style>

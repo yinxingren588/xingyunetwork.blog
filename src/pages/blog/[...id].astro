@@ -1,0 +1,35 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import { home, topicBySlug } from '../../data/topics';
+export const getStaticPaths = (async () => (await getCollection('articles')).map((entry) => ({
+  params: { id: entry.id }, props: { entry },
+}))) satisfies GetStaticPaths;
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const { title, description, keyword, published, updated, topic } = entry.data;
+const { keyword: topicKeyword } = topicBySlug.get(topic) ?? home;
+const topicUrl = topic === 'home' ? '/' : `/${topic}/`;
+const date = published.toISOString().slice(0, 10);
+const updatedDate = updated?.toISOString().slice(0, 10);
+const site = Astro.site!;
+---
+<ContentLayout {title} {description} {keyword} parent={['文章中心', '/blog/']} schema={[{
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: published.toISOString(),
+  ...(updated && { dateModified: updated.toISOString() }),
+  mainEntityOfPage: new URL(Astro.url.pathname, site).href,
+  author: { '@type': 'Organization', name: '星域网络', url: site.href },
+  publisher: { '@type': 'Organization', name: '星域网络', url: site.href },
+  inLanguage: 'zh-Hans',
+}]}>
+  <p slot="meta" class="date-line">发布于 <time datetime={date}>{date}</time>{updatedDate && <> · 更新于 <time datetime={updatedDate}>{updatedDate}</time></>}</p>
+  <article class="prose-panel panel">
+    {headings.length > 1 && <nav class="contents" aria-label="文章目录"><strong>目录</strong><ul>{headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul></nav>}
+    <Content />
+    <p><a class="text-link" href={topicUrl}>返回{topicKeyword}专题 →</a></p>
+  </article>
+</ContentLayout>

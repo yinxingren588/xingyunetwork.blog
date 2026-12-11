@@ -1,0 +1,188 @@
+---
+import { brands, getActiveCoupons, getPlanCouponOffers, type Brand } from '../data/brands';
+import BrandLogo from './BrandLogo.astro';
+import CouponCode from './CouponCode.astro';
+
+interface Props {
+  entries?: Brand[];
+  showBrand?: boolean;
+  showCoupons?: boolean;
+}
+
+const { entries = brands, showBrand = true, showCoupons = false } = Astro.props;
+const listed = entries.filter(({ plans }) => plans.length > 0);
+const couponGroups = showCoupons ? listed.map((brand) => ({
+  brand,
+  coupons: getActiveCoupons(brand.coupons),
+})).filter(({ coupons }) => coupons.length > 0) : [];
+const couponsByBrand = new Map(couponGroups.map(({ brand, coupons }) => [brand.slug, coupons]));
+const priceFormat = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
+const monthsByPeriod = new Map([
+  ['月付', 1], ['季付', 3], ['半年付', 6], ['年付', 12], ['两年付', 24], ['三年付', 36],
+]);
+
+const rows = listed.flatMap((brand) => {
+  const coupons = couponsByBrand.get(brand.slug) ?? [];
+  return brand.plans.map((plan) => {
+    const offers = getPlanCouponOffers(plan, coupons);
+    const lowestDiscountedCents = offers.length ? Math.min(...offers.map(({ discountedCents }) => discountedCents)) : undefined;
+    const months = monthsByPeriod.get(plan.period);
+    const monthlyDiscountedCents = months && lowestDiscountedCents !== undefined
+      ? Math.round(lowestDiscountedCents / months)
+      : undefined;
+    return { brand, plan, offers, lowestDiscountedCents, monthlyDiscountedCents };
+  });
+});
+const periods = [...new Set(rows.map(({ plan }) => plan.period))];
+---
+<p class="plan-context">{showCoupons
+  ? '券后月均价按所选付款周期折算，实际按周期付款。一次性套餐的月均价显示为「—」。优惠资格及实付金额以品牌结算页为准。'
+  : '价格为该付款周期的人民币总额，未计优惠码。实时价格和在售状态以结账页为准。'}</p>
+{couponGroups.length > 0 && <details class="comparison-coupons panel">
+  <summary>全部品牌优惠码</summary>
+  <ul>
+    {couponGroups.map(({ brand, coupons }) => <li>
+      <a class="text-link" href={`/brands/${brand.slug}/#brand-coupons`}>{brand.name}</a>
+      {coupons.map(({ code, offer, validity }) => <div>
+        <CouponCode {code} {offer} />
+        {validity && <p>{validity}</p>}
+      </div>)}
+    </li>)}
+  </ul>
+</details>}
+{showBrand && <div class="plan-filters panel" data-plan-filters hidden>
+  <label>品牌 <select data-plan-brand><option value="">全部品牌</option>{listed.map(({ slug, name }) => <option value={slug}>{name}</option>)}</select></label>
+  <label>付款周期 <select data-plan-period><option value="">全部周期</option>{periods.map((period) => <option value={period}>{period}</option>)}</select></label>
+  {showCoupons && <>
+    <label>排序
+      <select data-plan-sort>
+        <option value="">默认顺序</option>
+        <option value="discount-asc">券后价从低到高</option>
+        <option value="monthly-discount-asc">券后月均价从低到高</option>
+      </select>
+    </label>
+    <label class="plan-discount-filter"><input type="checkbox" data-plan-discount-only />只看有优惠的套餐</label>
+  </>}
+  <p data-plan-count aria-live="polite"></p>
+</div>}
+<div class:list={['data-table panel', { 'data-table-scroll': showBrand }]} role="region" tabindex="0" aria-label={showBrand ? '套餐横向对比' : '品牌套餐表'}>
+  <table>
+    <thead><tr>
+      {showBrand && <th scope="col">品牌</th>}
+      <th scope="col">套餐</th>
+      <th scope="col">{showCoupons ? '原价' : '价格'}</th>
+      {showCoupons && <th scope="col">券后参考价与优惠码</th>}
+      {showCoupons && <th scope="col">券后月均价</th>}
+      <th scope="col">付款周期</th>
+      <th scope="col">流量</th>
+      <th scope="col">线路</th>
+    </tr></thead>
+    <tbody>
+      {rows.map(({ brand, plan, offers, lowestDiscountedCents, monthlyDiscountedCents }) => (
+        <tr data-brand={brand.slug} data-period={plan.period} data-discount-cents={lowestDiscountedCents} data-monthly-discount-cents={monthlyDiscountedCents}>
+          {showBrand && <td><a class="text-link brand-name" href={`/brands/${brand.slug}/`}>
+            {brand.logo && <BrandLogo src={brand.logo} size={30} />}<span>{brand.name}</span>
+          </a></td>}
+          <th scope="row">{plan.name}{plan.note && <small>{plan.note}</small>}</th>
+          <td class="plan-amount">{plan.price}</td>
+          {showCoupons && <td class="plan-offers">
+            {offers.length > 0 ? offers.map(({ discountedCents, code, offer }) => <div class="plan-offer">
+              <strong class="plan-amount">{`¥${priceFormat.format(discountedCents / 100)}`}</strong>
+              <CouponCode {code} {offer} />
+            </div>) : <span class="no-offer">—</span>}
+          </td>}
+          {showCoupons && <td class="plan-amount">
+            {monthlyDiscountedCents === undefined
+              ? <span class="no-offer">—</span>
+              : <>{`¥${priceFormat.format(monthlyDiscountedCents / 100)}`}<span class="plan-monthly-unit">/月</span></>}
+          </td>}
+          <td class="plan-period">{plan.period}</td><td>{plan.traffic}</td>
+          <td>{plan.line}</td>
+        </tr>
+      ))}
+      {showBrand && <tr data-plan-empty hidden><td colspan={showCoupons ? 8 : 6}>没有符合条件的套餐。</td></tr>}
+    </tbody>
+  </table>
+</div>
+<script>
+  const filters = document.querySelector<HTMLElement>('[data-plan-filters]');
+  const brand = filters?.querySelector<HTMLSelectElement>('[data-plan-brand]');
+  const period = filters?.querySelector<HTMLSelectElement>('[data-plan-period]');
+  const sort = filters?.querySelector<HTMLSelectElement>('[data-plan-sort]');
+  const discountOnly = filters?.querySelector<HTMLInputElement>('[data-plan-discount-only]');
+  const count = filters?.querySelector<HTMLElement>('[data-plan-count]');
+  const empty = document.querySelector<HTMLTableRowElement>('[data-plan-empty]');
+  const body = empty?.parentElement;
+
+  if (filters && brand && period && count && empty && body) {
+    const rows = [...body.querySelectorAll<HTMLTableRowElement>('tr[data-brand][data-period]')];
+    const sortByPrice = (key: 'discountCents' | 'monthlyDiscountCents') => {
+      const price = (row: HTMLTableRowElement) => Number(row.dataset[key] ?? Number.MAX_SAFE_INTEGER);
+      return [...rows].sort((a, b) => price(a) - price(b));
+    };
+    const sortOrders = new Map([
+      ['discount-asc', sortByPrice('discountCents')],
+      ['monthly-discount-asc', sortByPrice('monthlyDiscountCents')],
+    ]);
+    const scrollRegion = body.closest<HTMLElement>('.data-table');
+    let currentOrder = rows;
+    const update = () => {
+      const order = sortOrders.get(sort?.value ?? '') ?? rows;
+      if (order !== currentOrder) {
+        empty.before(...order);
+        currentOrder = order;
+        if (scrollRegion) scrollRegion.scrollTop = 0;
+      }
+      let visible = 0;
+      rows.forEach((row) => {
+        row.hidden = Boolean((brand.value && row.dataset.brand !== brand.value)
+          || (period.value && row.dataset.period !== period.value)
+          || (discountOnly?.checked && row.dataset.discountCents === undefined));
+        if (!row.hidden) visible++;
+      });
+      empty.hidden = visible !== 0;
+      count.textContent = `显示 ${visible} 条套餐及付款选项`;
+    };
+    filters.addEventListener('change', update);
+    filters.hidden = false;
+    update();
+  }
+</script>
+<style>
+  .comparison-coupons {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+  }
+  .comparison-coupons summary {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .comparison-coupons ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .comparison-coupons li {
+    display: grid;
+    align-content: start;
+    gap: 5px;
+    padding: 9px 11px;
+    background: var(--panel);
+    border: 1px solid var(--glass-edge);
+    border-radius: 8px;
+  }
+  .comparison-coupons p { color: var(--muted-strong); font-size: 12px; }
+  .plan-filters .plan-discount-filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+  }
+  .plan-discount-filter input { accent-color: var(--accent); }
+  .plan-offers { min-width: 170px; }
+  .plan-offer strong { color: var(--accent); white-space: nowrap; }
+  .plan-offer + .plan-offer { margin-top: 8px; }
+  .plan-monthly-unit { color: var(--muted-strong); font-size: 12px; }
+  .no-offer { color: var(--muted-strong); }
+</style>

@@ -1,0 +1,43 @@
+---
+import { Sparkles, X } from 'lucide-astro';
+---
+<div class="navigator" data-navigator hidden>
+  <button class="navigator-trigger icon-button" data-navigator-open aria-label="打开星域领航员" aria-expanded="false" aria-controls="navigator-panel">
+    <Sparkles size={22} />
+  </button>
+  <section class="navigator-panel panel" id="navigator-panel" aria-labelledby="navigator-title" hidden>
+    <button class="icon-button navigator-close" data-navigator-close aria-label="收起领航员"><X size={16} /></button>
+    <div class="navigator-portrait" aria-hidden="true"></div>
+    <h2 id="navigator-title">星域领航员</h2>
+    <p>初次出发？从三个选购问题开始。</p>
+    <a class="text-link" href="/#guide">查看选购指南 <span aria-hidden="true">→</span></a>
+    <button class="navigator-hide" type="button" data-navigator-hide>隐藏助手</button>
+  </section>
+</div>
+<script>
+  const navigator = document.querySelector<HTMLElement>('[data-navigator]');
+  const trigger = navigator?.querySelector<HTMLButtonElement>('[data-navigator-open]');
+  const panel = navigator?.querySelector<HTMLElement>('#navigator-panel');
+  const close = navigator?.querySelector<HTMLButtonElement>('[data-navigator-close]');
+  let hidden = false;
+  try { hidden = sessionStorage.getItem('xingyu-hide-navigator') === '1'; } catch {}
+
+  if (navigator && trigger && close && panel && !hidden) {
+    navigator.hidden = false;
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+      (open ? close : trigger).focus();
+    };
+    trigger.addEventListener('click', () => setOpen(panel.hidden));
+    close.addEventListener('click', () => setOpen(false));
+    navigator.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !panel.hidden) setOpen(false);
+    });
+    panel.querySelector('[data-navigator-hide]')?.addEventListener('click', () => {
+      try { sessionStorage.setItem('xingyu-hide-navigator', '1'); } catch {}
+      navigator.hidden = true;
+      document.querySelector<HTMLElement>('#main')?.focus();
+    });
+  }
+</script>

@@ -1,0 +1,151 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import PlanTable from '../../components/PlanTable.astro';
+import BrandLogo from '../../components/BrandLogo.astro';
+import CouponCode from '../../components/CouponCode.astro';
+import InvisiblePlanRecommendations from '../../components/InvisiblePlanRecommendations.astro';
+import InvisibleGuides from '../../components/InvisibleGuides.astro';
+import { brands, getEntryPlans } from '../../data/brands';
+import { invisiblePlanRecommendationsId } from '../../data/invisible-plan-recommendations';
+export const getStaticPaths = (() => brands.map((brand) => ({
+  params: { slug: brand.slug }, props: { brand },
+}))) satisfies GetStaticPaths;
+const { brand } = Astro.props;
+const showPlanRecommendations = brand.slug === 'invisible';
+const { profile, guide, coupons } = brand;
+const strengths = guide?.strengths ?? [];
+const { monthly, annual, oneTime } = getEntryPlans(brand.plans);
+const highlights = [
+  { label: '最低月付', plan: monthly },
+  { label: '最低年付', plan: annual },
+  { label: '一次性流量包起价', plan: oneTime },
+].filter(({ plan }) => plan !== undefined);
+const facts = profile ? [
+  { title: '线路与节点', text: profile.network },
+  { title: '客户端与设备', text: profile.clients },
+  { title: '续费与售后', text: profile.terms },
+  { title: '适合的使用场景', text: profile.suitable },
+] : [];
+const questions = profile ? [
+  { question: profile.question, answer: profile.answer },
+  ...(monthly ? [{ question: '入门月付包含多少流量？', answer: `${monthly.name}的月付参考价为 ${monthly.price}，流量为 ${monthly.traffic}。` }] : []),
+  { question: '有一次性流量包吗？', answer: oneTime
+    ? `有。已收录的入门一次性包为 ${oneTime.price}，包含 ${oneTime.traffic}。`
+    : '本页暂未列出一次性流量包，购买前可查看用户中心的在售套餐。' },
+  ...(guide?.questions ?? []),
+] : [];
+---
+<ContentLayout title={guide?.title ?? `${brand.name}｜套餐、线路与使用指南`} heading={brand.featured ? `${brand.name}机场` : brand.name} description={guide?.description ?? brand.summary} label={brand.featured ? '本站主推' : undefined} parent={['机场品牌目录', '/brands/']}>
+  {brand.logo && <BrandLogo slot="heading-mark" src={brand.logo} size={72} eager />}
+  {highlights.length > 0 && <dl class="brand-highlights" aria-label="套餐速览">
+    {highlights.map(({ label, plan }) => plan && <div class="panel brand-highlight">
+      <dt>{label}</dt><dd><strong>{plan.price}</strong><span>{plan.traffic}</span></dd>
+    </div>)}
+  </dl>}
+  <div class="brand-actions brand-detail-actions">
+    {brand.affiliateUrl && <a class="button button-primary" href={brand.affiliateUrl} rel="sponsored nofollow">访问品牌（推广链接）</a>}
+    {brand.officialUrl && <a class="text-link" href={brand.officialUrl}>品牌官网</a>}
+    {strengths.length > 0 && <a class="text-link" href="#brand-strengths">核心优势</a>}
+    {coupons.length > 0 && <a class="text-link" href="#brand-coupons">查看优惠券</a>}
+    {showPlanRecommendations && <a class="text-link" href={`#${invisiblePlanRecommendationsId}`}>套餐推荐</a>}
+    <a class="text-link" href="#brand-plans">查看套餐</a>
+    <a class="text-link" href="/compare/">横向对比</a>
+  </div>
+  {brand.affiliateUrl && <p class="brand-disclosure brand-detail-disclosure">通过推广链接购买服务，本站可能获得佣金。 <a href="/affiliate-disclosure/">查看推广声明</a></p>}
+  {strengths.length > 0 && <section class="home-section brand-strengths" id="brand-strengths" aria-labelledby="brand-strengths-title">
+    <h2 id="brand-strengths-title">核心优势</h2>
+    <div class="brand-facts">
+      {strengths.map(({ title, text }) => <section class="panel brand-fact">
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </section>)}
+    </div>
+  </section>}
+  {coupons.length > 0 && <section class="brand-coupons panel" id="brand-coupons" aria-labelledby="brand-coupons-title">
+    <h2 id="brand-coupons-title">优惠券</h2>
+    <ul>
+      {coupons.map(({ code, offer, conditions, validity }) => <li>
+        <CouponCode code={code} offer={offer} />
+        <p>{conditions}</p>
+        {validity && <p>{validity}</p>}
+      </li>)}
+    </ul>
+    <p class="coupon-instructions">选好套餐后，在品牌结算页填写优惠码并确认折后金额。实际折扣与使用资格以结算页为准。</p>
+  </section>}
+  {showPlanRecommendations && <nav class="brand-guide-nav panel brand-help-links" aria-label="隐形人使用帮助">
+    <a class="text-link" href="/brands/invisible/guide/">新手使用指南</a>
+    <a class="text-link" href="/brands/invisible/faq/">常见问题 FAQ</a>
+    <a class="text-link" href="#invisible-guides">专题指南</a>
+  </nav>}
+  {guide && <nav class="brand-guide-nav panel" aria-label="本页目录">
+    {profile && <a class="text-link" href="#brand-details">品牌详情</a>}
+    {showPlanRecommendations && <a class="text-link" href={`#${invisiblePlanRecommendationsId}`}>套餐推荐</a>}
+    <a class="text-link" href="#brand-plans">套餐价格</a>
+    {guide.sections.map(({ id, title }) => <a class="text-link" href={`#${id}`}>{title}</a>)}
+    {questions.length > 0 && <a class="text-link" href="#brand-questions">常见问题</a>}
+  </nav>}
+  {profile && <section class="home-section" aria-labelledby="brand-details">
+    <h2 id="brand-details">品牌详情</h2>
+    <div class="brand-facts">{facts.map(({ title, text }) => <section class="panel brand-fact"><h3>{title}</h3><p>{text}</p></section>)}</div>
+  </section>}
+  {showPlanRecommendations && <InvisiblePlanRecommendations {brand} />}
+  <section class="home-section" id="brand-plans">
+    <h2>套餐资料</h2>
+    {brand.plans.length > 0 ? <>
+      <PlanTable entries={[brand]} showBrand={false} />
+      {brand.planNotes.length > 0 && <aside class="plan-notes panel" aria-label="资料补充">
+        {brand.planNotes.map(({ text }) => <p>{text}</p>)}
+      </aside>}
+    </> : <div class="empty-state panel"><p>暂无可引用的套餐价格、流量和线路信息。</p></div>}
+  </section>
+  {showPlanRecommendations && <InvisibleGuides />}
+  {guide && <div class="brand-guide">
+    {guide.sections.map(({ id, title, paragraphs }) => (
+      <section id={id} class="home-section brand-guide-section" aria-labelledby={`${id}-title`}>
+        <h2 id={`${id}-title`}>{title}</h2>
+        <div class="prose-panel panel">{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
+      </section>
+    ))}
+  </div>}
+  {questions.length > 0 && <section class="home-section" aria-labelledby="brand-questions">
+    <h2 id="brand-questions">常见问题</h2>
+    <div class="panel brand-questions">
+      {questions.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      {showPlanRecommendations && <a class="text-link brand-faq-more" href="/brands/invisible/faq/">查看完整 FAQ</a>}
+    </div>
+  </section>}
+</ContentLayout>
+<style>
+  .brand-help-links { margin: 18px 0; }
+  .brand-faq-more { margin: 12px 0; }
+  .brand-strengths { margin-top: 26px; }
+  .brand-strengths .brand-fact {
+    background: linear-gradient(130deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 68%), var(--panel);
+    border-color: var(--glass-edge);
+  }
+  .brand-strengths .brand-fact h3 { color: var(--accent); }
+  .brand-coupons {
+    display: grid;
+    gap: 12px;
+    margin: 18px 0;
+    padding: 17px;
+  }
+  .brand-coupons h2 { font-size: 19px; font-weight: 750; }
+  .brand-coupons ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 10px;
+  }
+  .brand-coupons li {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 12px;
+    background: var(--panel);
+    border: 1px solid var(--glass-edge);
+    border-radius: 9px;
+  }
+  .brand-coupons p { font-size: 13px; line-height: 1.6; color: var(--muted-strong); }
+  .brand-coupons .coupon-instructions { color: var(--muted); }
+</style>

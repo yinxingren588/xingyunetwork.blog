@@ -1,0 +1,27 @@
+---
+import { ArrowUpRight, Gem, Lock, Network, Orbit, Radar, Shield, Wallet, Zap } from 'lucide-astro';
+import { topics, type Topic } from '../data/topics';
+
+const icons = { gem: Gem, lock: Lock, network: Network, orbit: Orbit, radar: Radar, shield: Shield, wallet: Wallet, zap: Zap };
+interface Props {
+  items?: Topic[];
+  variant?: 'summary' | 'directory';
+}
+
+const { items = topics, variant = 'summary' } = Astro.props;
+const Heading = variant === 'directory' ? 'h2' : 'h3';
+---
+<div class="topic-grid">
+  {items.map((topic) => {
+    const Icon = icons[topic.icon as keyof typeof icons];
+    return (
+      <a class="topic-card panel" href={`/${topic.slug}/`}>
+        <span class={`topic-icon tone-${topic.icon}`}><Icon size={23} stroke-width={1.7} /></span>
+        <ArrowUpRight class="card-arrow" size={17} />
+        <Heading class="topic-title">{topic.keyword}</Heading>
+        <p>{topic.label}</p>
+        {variant === 'directory' && <p class="topic-description">{topic.description}</p>}
+      </a>
+    );
+  })}
+</div>

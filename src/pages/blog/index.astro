@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import ArticleCards from '../../components/ArticleCards.astro';
+const articles = (await getCollection('articles')).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+---
+<ContentLayout title="文章中心" description="浏览星域网络发布的线路、套餐和连接知识文章。">
+  <ArticleCards entries={articles} />
+</ContentLayout>

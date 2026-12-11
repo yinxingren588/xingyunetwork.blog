@@ -1,0 +1,37 @@
+---
+import { ChevronRight } from 'lucide-astro';
+import SiteLayout from './SiteLayout.astro';
+import { breadcrumbs } from '../data/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  heading?: string;
+  label?: string;
+  keyword?: string;
+  parent?: [string, string];
+  noindex?: boolean;
+  schema?: object[];
+}
+
+const { heading, title, description, label, keyword, parent, noindex = false, schema = [] } = Astro.props;
+const trail: [string, string][] = [...(parent ? [parent] : []), [heading ?? title, Astro.url.pathname]];
+---
+<SiteLayout {title} {description} {keyword} {noindex} schema={noindex ? [] : [breadcrumbs(Astro.site!, trail), ...schema]}>
+  <div class="shell inner-shell">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      <a href="/">首页</a><ChevronRight size={14} />
+      {parent && <><a href={parent[1]}>{parent[0]}</a><ChevronRight size={14} /></>}
+      <span aria-current="page">{heading ?? title}</span>
+    </nav>
+    <header class="page-heading">
+      {label && <p class="eyebrow">{label}</p>}
+      <h1 class:list={{ 'page-heading-with-mark': Astro.slots.has('heading-mark') }}>
+        <slot name="heading-mark" />{heading ?? title}
+      </h1>
+      <p>{description}</p>
+      <slot name="meta" />
+    </header>
+    <slot />
+  </div>
+</SiteLayout>

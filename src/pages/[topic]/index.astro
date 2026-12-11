@@ -1,0 +1,26 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import TopicCards from '../../components/TopicCards.astro';
+import ArticleCards from '../../components/ArticleCards.astro';
+import { topics, topicBySlug } from '../../data/topics';
+
+export const getStaticPaths = (() => topics.map((topic) => ({
+  params: { topic: topic.slug },
+  props: { topic },
+}))) satisfies GetStaticPaths;
+const { topic } = Astro.props;
+const related = topic.related.map((slug) => topicBySlug.get(slug)!);
+const articles = (await getCollection('articles', ({ data }) => data.topic === topic.slug))
+  .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+---
+<ContentLayout title={topic.title} heading={topic.keyword} label={topic.label} description={topic.description} keyword={topic.keyword} parent={['专题导航', '/topics/']}>
+  <article class="prose-panel panel">
+    <p class="lead">{topic.intro}</p>
+    {topic.sections.map(([heading, text]) => <section><h2>{heading}</h2><p>{text}</p></section>)}
+    <p><a class="text-link" href="/compare/">查看套餐对比与登记规则 →</a></p>
+  </article>
+  {articles.length > 0 && <section class="home-section"><h2>专题文章</h2><ArticleCards entries={articles} /></section>}
+  <section class="home-section"><h2>相关专题</h2><TopicCards items={related} /></section>
+</ContentLayout>

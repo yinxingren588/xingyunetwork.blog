@@ -1,0 +1,25 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { invisibleGuidesPath } from '../data/invisible-guide-categories';
+
+interface Props {
+  currentId?: string;
+  category?: CollectionEntry<'invisibleGuides'>['data']['category'];
+}
+
+const { currentId, category } = Astro.props;
+const entries = (await getCollection('invisibleGuides', ({ id, data }) => id !== currentId && (!category || data.category === category)))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+{entries.length > 0 && <section class="home-section" id="invisible-guides" aria-labelledby="invisible-guides-title">
+  <div class="section-heading">
+    <h2 id="invisible-guides-title">{category ? '同类指南' : '隐形人专题指南'}</h2>
+    <a class="text-link section-link" href={invisibleGuidesPath}>查看全部指南</a>
+  </div>
+  <div class="guide-grid">
+    {entries.slice(0, 3).map(({ id, data }) => <a class="guide-card panel" href={`${invisibleGuidesPath}${id}/`}>
+      <h3>{data.title}</h3>
+      <p>{data.description}</p>
+    </a>)}
+  </div>
+</section>}

@@ -1,0 +1,154 @@
+{
+  "invisible": [
+    {
+      "code": "yxr888",
+      "offer": "常规套餐 8 折",
+      "conditions": "白银、黄金、铂金、钻石各付款周期可用，每人限用一次。星耀风暴、一次性套餐和王者定制版不参加。",
+      "validity": "有效期至 2027 年 7 月，具体日期以结算页为准。",
+      "pricing": { "payPercent": 80, "plans": ["白银纪元", "黄金序列", "铂金至臻", "钻石穹顶"] },
+      "references": ["https://jichangtuijian1.com/iplc/yinxingren"]
+    }
+  ],
+  "twilight": [
+    {
+      "code": "mm88",
+      "offer": "新用户首单 8 折",
+      "conditions": "基础版月付可用。其他套餐及叠加规则以结算页为准。",
+      "pricing": { "payPercent": 80, "plans": ["基础版"], "periods": ["月付"] },
+      "references": ["https://muguang.blog/coupons", "https://jichang-vpn.com/brands/muguangjiasu"]
+    }
+  ],
+  "breezenet": [
+    {
+      "code": "weifeng90",
+      "offer": "下单参考 9 折",
+      "conditions": "乘风、破风、御风的周期套餐可参考 9 折，实际折扣及其他套餐能否使用以结算页为准。",
+      "pricing": { "payPercent": 90, "plans": ["乘风", "破风", "御风"] },
+      "references": ["https://jichangblogger.net/jichang/weifeng/", "https://vpncompass.cc/reviews/breezenet/", "https://jichang-wending.blog/brands/weifeng-wangluo/"]
+    }
+  ],
+  "dalaocloud": [
+    {
+      "code": "dly88",
+      "offer": "常规套餐 8 折",
+      "conditions": "财云、初云、凌云、御云的月付、季付、半年付及年付可用，每个账号限一次。¥96 年付小包及不限时包不参加。",
+      "validity": "有效期至 2026 年 12 月 30 日。",
+      "expiresOn": "2026-12-30",
+      "pricing": { "payPercent": 80, "plans": ["福利版", "初云·进阶版", "凌云·基础版", "御云·高级版"] },
+      "references": ["https://jichangtuijian1.com/pianyijichang/dalaoyun"]
+    }
+  ],
+  "wavenet": [
+    {
+      "code": "lw888",
+      "offer": "新用户参考 6 折",
+      "conditions": "入门月付可参考新用户首单 6 折。其他档位及周期的实际折扣以结算页为准。",
+      "pricing": { "payPercent": 60, "plans": ["入门"], "periods": ["月付"] },
+      "references": ["https://vpnonline.blog/reviews/wavenet/", "https://vpncompass.cc/reviews/wavenet/", "https://yunshujc.blog/providers/wavenet/"]
+    }
+  ],
+  "laddercloud": [
+    {
+      "code": "2hy80",
+      "offer": "年付及以上 8 折",
+      "conditions": "用于年付或更长的周期套餐，特惠档是否参加以结算页为准。",
+      "pricing": {
+        "payPercent": 80,
+        "plans": ["天梯随行·年度保活", "初阶网络·基础视界", "中阶加速·极清多线", "高阶专线·全球智联", "顶阶商业·全球骨干"],
+        "periods": ["年付", "两年付", "三年付"]
+      },
+      "references": ["https://vpnonline.blog/reviews/ladder/", "https://jichangcloud.pro/airport/laddercloud/"]
+    },
+    {
+      "code": "2hy85",
+      "offer": "年付以下 85 折",
+      "conditions": "用于月付、季付、半年付等短于一年的周期套餐。",
+      "pricing": {
+        "payPercent": 85,
+        "plans": ["初阶网络·基础视界", "中阶加速·极清多线", "高阶专线·全球智联", "顶阶商业·全球骨干"],
+        "periods": ["月付", "季付", "半年付"]
+      },
+      "references": ["https://vpnonline.blog/reviews/ladder/", "https://pianyitizi.co/youhuima/"]
+    }
+  ],
+  "flyv": [
+    {
+      "code": "fly20",
+      "offer": "新用户首单 8 折",
+      "conditions": "适用于入门、进阶、高端、商业四档常规套餐。年付标准版、年付轻量版、一次性流量包、独享专线及重置包不参加。",
+      "pricing": { "payPercent": 80, "plans": ["入门方案", "进阶方案", "高端方案", "商业方案"] },
+      "references": ["https://www.flyv.site/pricing/", "https://www.flyv.site/guide/jichang-youhuima/"]
+    }
+  ],
+  "lingdong": [
+    {
+      "code": "LD888",
+      "offer": "新用户 8 折",
+      "conditions": "拂风、驭浪、破晓、凌霄的周期套餐可用，每人限一次。穿云年付、一次性流量包和私人定制不参加。",
+      "validity": "有效期至 2027 年 7 月 23 日。",
+      "expiresOn": "2027-07-23",
+      "pricing": { "payPercent": 80, "plans": ["灵动·拂风", "灵动·驭浪", "灵动·破晓", "灵动·凌霄"] },
+      "references": ["https://zhilu.info/serve/airport/lingdongyun", "https://jichangtuijian1.com/pianyijichang/lingdongyun"]
+    }
+  ],
+  "globalcloud": [
+    {
+      "code": "qq88",
+      "offer": "下单参考 9 折",
+      "conditions": "入门月付可参考 9 折。其他档位及实际折扣以结算页为准。",
+      "pricing": { "payPercent": 90, "plans": ["入门方案"], "periods": ["月付"] },
+      "references": ["https://www.jichangjieshao.com/brands/gcvip/", "https://pianyijichang.co/pianyi-jichang-tuijian/"]
+    }
+  ],
+  "worryfree": [
+    {
+      "code": "wuyou666",
+      "offer": "新用户首单 8 折",
+      "conditions": "常规套餐可用，¥79 MINI 链接年付不参加。",
+      "pricing": { "payPercent": 80, "plans": ["舒心链接", "省心链接", "随心链接", "忘忧链接"] },
+      "references": ["https://wuyoulianjie.blog/coupons", "https://clashwiki.blog/brands/worryfree/"]
+    }
+  ],
+  "firefly": [
+    {
+      "code": "firefly",
+      "offer": "新用户 8 折",
+      "conditions": "常规周期套餐可尝试使用。¥96 年付版与 ¥100 不限时套餐不参加。",
+      "pricing": { "payPercent": 80, "plans": ["Firefly Lite", "Firefly Plus", "Firefly Blaze", "Firefly Nova"] },
+      "references": ["https://sanmaojichang1.com.cn/iplc/firefly", "https://tizilab.click/pingce/firefly/"]
+    }
+  ],
+  "civet": [
+    {
+      "code": "lingmao",
+      "offer": "新用户 9 折",
+      "conditions": "年付小包不参加，所选套餐的实际折扣以结算页为准。",
+      "pricing": { "payPercent": 90, "plans": ["Small", "Big", "不限时 Smail", "不限时 Big"] },
+      "references": ["https://jichangtuijian1.com/pianyijichang/lingmao", "https://pianyitizi.co/youhuima/"]
+    }
+  ],
+  "flashleap": [
+    {
+      "code": "shanyue",
+      "offer": "常规套餐 8 折",
+      "conditions": "闪动、飞跃、瞬移、跃迁四档的各付款周期可用，每个账号限一次。特惠年付版与不限时流量包不参加。",
+      "pricing": { "payPercent": 80, "plans": ["闪动 Flicker", "飞跃 Leap", "瞬移 Teleport", "跃迁 Warp"] },
+      "references": ["https://jichangtuijian1.com/pianyijichang/shanyue"]
+    }
+  ],
+  "kuajiecloud": [
+    {
+      "code": "kuajie",
+      "offer": "下单 8 折",
+      "conditions": "常规周期套餐可用。¥96 跨界年付版与跨界不限时包不参加。",
+      "pricing": { "payPercent": 80, "plans": ["轻云 Lite", "跃云 Leap", "凌云 Soar", "无界 Infinity"] },
+      "references": ["https://youxuanjichang.blog/airports/kuajie/", "https://y1-yuan.com/youhuima/"]
+    },
+    {
+      "code": "kuajie80",
+      "offer": "续费 8 折",
+      "conditions": "续费时填写，特惠档是否参加以结算页为准。",
+      "references": ["https://youxuanjichang.blog/airports/kuajie/", "https://www.jichangtuijianhub.com/jichang/kuajie/"]
+    }
+  ]
+}

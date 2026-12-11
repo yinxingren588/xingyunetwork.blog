@@ -1,0 +1,63 @@
+---
+import { Menu, Moon, Orbit, Search, Sun } from 'lucide-astro';
+import { topicBySlug } from '../data/topics';
+import { invisibleGuidesPath } from '../data/invisible-guide-categories';
+
+interface Props {
+  current: string;
+}
+
+const { current } = Astro.props;
+const links = [
+  ['/', '首页'], ['/topics/', '专题导航'], ['/brands/', '机场品牌'], ['/compare/', '套餐对比'],
+  [invisibleGuidesPath, '使用指南'], ['/blog/', '文章中心'],
+] as const;
+const section = topicBySlug.has(current.slice(1, -1)) ? '/topics/'
+  : current.startsWith(invisibleGuidesPath) ? invisibleGuidesPath
+  : current.startsWith('/brands/') ? '/brands/'
+  : current.startsWith('/blog/') ? '/blog/' : current;
+---
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="/" class="brand" aria-label="星域网络首页">
+      <span class="brand-icon"><Orbit size={23} stroke-width={1.75} /></span>
+      <span><strong>星域网络</strong><small>XINGYU NETWORK</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="主导航">
+      {links.map(([href, label]) => <a href={href} data-active={section === href ? '' : undefined} aria-current={current === href ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <a class="icon-button" href="/search/" aria-label="搜索" aria-current={current === '/search/' ? 'page' : undefined}><Search size={18} /></a>
+      <button class="icon-button theme-button" type="button" aria-label="切换到浅色模式" data-theme-toggle>
+        <Sun size={18} class="to-light" /><Moon size={18} class="to-dark" />
+      </button>
+      <details class="mobile-nav">
+        <summary class="icon-button" aria-label="打开导航"><Menu size={19} /></summary>
+        <nav aria-label="移动端导航">{links.map(([href, label]) => <a href={href} data-active={section === href ? '' : undefined} aria-current={current === href ? 'page' : undefined}>{label}</a>)}</nav>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const themeLabel = () => {
+    const isLight = document.documentElement.dataset.theme === 'light';
+    button?.setAttribute('aria-label', isLight ? '切换到深色模式' : '切换到浅色模式');
+  };
+  themeLabel();
+  button?.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('xingyu-theme', theme); } catch {}
+    themeLabel();
+  });
+
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { menu.open = false; }));
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>

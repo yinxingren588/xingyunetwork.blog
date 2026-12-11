@@ -1,0 +1,94 @@
+---
+import { ArrowRight, ArrowUpRight, BookOpen, Compass, Gauge, GitCompareArrows, Orbit, Wallet } from 'lucide-astro';
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import TopicCards from '../components/TopicCards.astro';
+import ArticleCards from '../components/ArticleCards.astro';
+import BrandCards from '../components/BrandCards.astro';
+import FeaturedBrand from '../components/FeaturedBrand.astro';
+import { brands } from '../data/brands';
+import { home } from '../data/topics';
+import { invisibleGuidesPath } from '../data/invisible-guide-categories';
+
+const [allArticles, invisibleGuides] = await Promise.all([getCollection('articles'), getCollection('invisibleGuides')]);
+const articles = allArticles.sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf()).slice(0, 3);
+const site = Astro.site!.href;
+const featuredBrand = brands.find(({ featured }) => featured);
+const hasOtherBrands = brands.some(({ slug }) => slug !== featuredBrand?.slug);
+const guide = [
+  { icon: Compass, title: '先选使用场景', text: '浏览、视频和实时通话关注的指标不同。先确定常用设备与目的地区。', href: '/nodes/' },
+  { icon: Gauge, title: '再测线路表现', text: '在日常网络上试用，分别记录白天和晚高峰的断流与响应。', href: '/premium/' },
+  { icon: Wallet, title: '算清使用成本', text: '同时核对流量倍率、重置方式、续费价格与设备限制。', href: '/budget/' },
+];
+---
+<SiteLayout {...home} schema={[
+  { '@type': 'WebSite', url: site, name: '星域网络', alternateName: 'Xingyu Network', inLanguage: 'zh-Hans' },
+  { '@type': 'WebPage', url: site, name: home.title, description: home.description, inLanguage: 'zh-Hans' },
+]}>
+  <div class="shell home-shell">
+    <section class:list={['hero', { 'hero-with-feature': featuredBrand }]} aria-labelledby="home-title">
+      <div class="hero-content">
+        <p class="eyebrow hero-kicker"><Orbit size={17} /> 星域领航指南</p>
+        <h1 id="home-title">机场推荐<span>找到适合你的线路</span></h1>
+        <p class="hero-description">从节点、线路到套餐，按你的使用场景做选择。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href={featuredBrand ? '#featured-airport' : '/topics/'}>
+            {featuredBrand ? `查看${featuredBrand.name}` : '浏览专题'} <ArrowRight size={17} />
+          </a>
+          <a class="button button-ghost" href="/compare/">对比套餐 <ArrowUpRight size={17} /></a>
+        </div>
+      </div>
+    </section>
+    {featuredBrand && <FeaturedBrand brand={featuredBrand} />}
+    <section class="panel home-guides" aria-labelledby="home-guides-title">
+      <span class="section-icon"><BookOpen size={22} aria-hidden="true" /></span>
+      <div class="home-guides-copy">
+        <h2 id="home-guides-title">隐形人使用指南</h2>
+        <p>{invisibleGuides.length} 篇专题，按选购、设备、线路、流量和售后分类。</p>
+      </div>
+      <a class="button button-primary" href={invisibleGuidesPath}>打开指南目录 <ArrowRight size={17} aria-hidden="true" /></a>
+    </section>
+    {hasOtherBrands && <div class="home-section"><BrandCards sectionTitle="机场品牌" excludeSlug={featuredBrand?.slug} /></div>}
+    <section class="home-section" id="topics" aria-labelledby="topic-title">
+      <div class="section-heading">
+        <span class="section-icon"><Compass size={22} /></span>
+        <div><h2 id="topic-title">按需求探索</h2><p>从八个专题进入你的选购路线。</p></div>
+      </div>
+      <TopicCards />
+    </section>
+    <section class="home-section" id="guide" aria-labelledby="guide-title">
+      <div class="section-heading">
+        <span class="section-icon"><GitCompareArrows size={21} /></span>
+        <div><h2 id="guide-title">机场怎么选</h2><p>用同一套标准检查线路与套餐。</p></div>
+        <a class="text-link section-link" href="/methodology/">测评标准 <ArrowRight size={16} /></a>
+      </div>
+      <div class="guide-grid">
+        {guide.map(({ icon: Icon, title, text, href }) => <a class="guide-card panel" href={href}><Icon size={22} class="guide-icon" /><h3>{title}</h3><p>{text}</p></a>)}
+      </div>
+    </section>
+    <section class="home-section" aria-labelledby="article-title">
+      <div class="section-heading">
+        <div><h2 id="article-title">最新文章</h2><p>把选购条款和测试指标弄明白。</p></div>
+        <a class="text-link section-link" href="/blog/">全部文章 <ArrowRight size={16} /></a>
+      </div>
+      <ArticleCards entries={articles} />
+    </section>
+  </div>
+</SiteLayout>
+<style>
+  .home-guides {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px 16px;
+    margin-top: 16px;
+    padding: clamp(15px, 2.8vw, 26px);
+    color: var(--ink);
+  }
+  .home-guides h2 { font-size: clamp(20px, 2.4vw, 26px); font-weight: 750; }
+  .home-guides p { margin-top: 3px; color: var(--muted-strong); font-size: 14px; }
+  @media (max-width: 560px) {
+    .home-guides { grid-template-columns: auto minmax(0, 1fr); }
+    .home-guides .button { grid-column: 1 / -1; }
+  }
+</style>
